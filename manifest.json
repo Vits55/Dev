@@ -1,0 +1,20 @@
+{
+  "name": "ShortlistIQ Offline Desk",
+  "short_name": "ShortlistIQ",
+  "start_url": "./?offline=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080a0c",
+  "theme_color": "#e8b84a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "description": "Permanent offline recruiting desk: JD, resume pile, evidence ranks. No server, no API keys.",
+  "orientation": "any",
+  "categories": ["business", "productivity"]
+}

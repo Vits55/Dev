@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShortlistIQ Offline Desk</title>
+  <meta name="theme-color" content="#e8b84a" />
+  <meta name="description" content="Permanent offline recruiting desk: JD + resumes, evidence ranks, HM feedback. No server, no API keys." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ShortlistIQ Offline" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- System fonts only — fully offline; no CDN required -->
+  <script src="vendor/socket.io.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script>if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js";</script>
+  <script src="vendor/mammoth.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="intelligence.js"></script>
+  <script src="engine.js"></script>
+  <script src="offline.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <div class="logo">ShortlistIQ <em>Offline Desk</em></div>
+          <div class="tagline">On-device recruiting desk: JD + résumés (PDF/Word/text/zip). Evidence scoring · HM + interview feedback re-ranks. History in IndexedDB. No server required.</div>
+        </div>
+      </div>
+      <div class="ticker" id="ticker" aria-live="polite"></div>
+      <div class="presence">
+        <span class="pulse"></span>
+        <span id="presence-count">1 desk</span>
+        <span class="me" id="me-label"></span>
+        <span class="mode-pill device" id="mode-pill">on-device</span>
+      </div>
+    </header>
+
+    <aside class="rail">
+      <button class="btn primary" id="btn-quick">Quick screen</button>
+      <button class="btn" id="btn-new">New project</button>
+      <div class="rail-label">Desks</div>
+      <nav class="project-list" id="project-list"></nav>
+      <div class="rail-label">History</div>
+      <div class="hist-caption">Earlier screens stay on this device</div>
+      <nav class="project-list history-list" id="history-list"></nav>
+      <div class="rail-foot">
+        <button class="btn ghost" id="btn-settings">Settings</button>
+        <button class="btn ghost" id="btn-reports">Reports</button>
+      </div>
+    </aside>
+
+    <main class="stage" id="stage">
+      <div class="empty" id="empty-state">Open a desk to begin.</div>
+    </main>
+
+    <aside class="detail" id="detail"></aside>
+  </div>
+
+  <nav class="mob-nav" id="mob-nav" aria-label="Mobile">
+    <button type="button" data-pane="rail" class="on">Desks</button>
+    <button type="button" data-pane="stage">Shortlist</button>
+    <button type="button" data-pane="brief">Brief</button>
+    <button type="button" data-pane="detail">Candidate</button>
+  </nav>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog">
+      <div class="modal-head">
+        <h2 id="modal-title">Quick screen</h2>
+        <button class="icon-x" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
